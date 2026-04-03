@@ -1,0 +1,29 @@
+services:
+  caddy:
+    build: .
+    container_name: caddy
+    networks:
+      - caddy
+    user: "1002:1002"
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file:
+      - .env
+    extra_hosts:
+      - "laptop:100.105.214.99"
+      - "server:100.94.66.44"
+    volumes:
+      - ./data/conf:/etc/caddy
+      - ./data/site:/srv
+      - ./log:/var/log/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
+networks:
+  caddy:
+    name: 'caddy'

@@ -1,0 +1,27 @@
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:10.11.7
+    container_name: jellyfin
+    restart: unless-stopped
+    networks:
+      caddy:
+        aliases: 'caddy'
+      jellyfin:
+        aliases: 'jellyfin'
+    volumes:
+      - ${PWD}/data/config:/config
+      - ${PWD}/data/cache:/cache
+      - ${PWD}/data/media:/media
+      - ${PWD}/logs:/var/log/jellyfin
+    environment:
+      - JELLYFIN_PublishedServerUrl=${URL}
+      # group_add:
+      #   - "992" # Video group ID for hardware acceleration run (getent group render) 
+      # devices:
+      #   - /dev/dri/renderD128:/dev/dri/renderD128
+networks:
+  jellyfin:
+    name: 'jellyfin'
+  caddy:
+    external: true
+    name: 'caddy'

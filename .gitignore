@@ -1,21 +1,21 @@
 install.sh
-docker-compose.yml
-README.md
+# docker-compose.yml
+# README.md
 docs/
 docs/**
-.gitignore
+# .gitignore
 .env.example
 
-*/config/
-*/config/**
-*.conf
-*.yml
-*.yaml
+# */config/
+# */config/**
+# *.conf
+# *.yml
+# *.yaml
 *.json
 
 .env
-*/data/
-*/cache/
+# */data/
+# */cache/
 */logs/
 *.log
 *.key
