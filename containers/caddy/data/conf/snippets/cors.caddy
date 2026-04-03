@@ -1,0 +1,31 @@
+(cors_api) {
+    @cors_preflight method OPTIONS
+
+    # Handle OPTIONS (preflight) requests separately.
+    # Browsers send OPTIONS before cross-origin requests to check permissions.
+    handle @cors_preflight {
+        header {
+            # Which origins are allowed to call this API.
+            # Specific origin is safer than * (wildcard allows everyone).
+            Access-Control-Allow-Origin "{args[0]}"
+
+            # Which HTTP methods are allowed.
+            Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+
+            # Which request headers are allowed.
+            Access-Control-Allow-Headers "Authorization, Content-Type, X-API-Key"
+
+            # How long browsers cache the preflight result (in seconds).
+            # 3600 = 1 hour. Browser won't send preflight again for 1hr.
+            Access-Control-Max-Age "3600"
+        }
+        # Return 204 No Content for OPTIONS requests (no body needed).
+        respond "" 204
+    }
+
+    # For actual requests, add CORS headers to the response.
+    header {
+        Access-Control-Allow-Origin "{args[0]}"
+        Access-Control-Allow-Credentials "true"  # needed if using cookies/sessions
+    }
+}

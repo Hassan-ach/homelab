@@ -1,0 +1,6 @@
+(auth_required) {
+    forward_auth {$AUTH_SERVICE} {
+        uri /api/verify
+        copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+    }
+}

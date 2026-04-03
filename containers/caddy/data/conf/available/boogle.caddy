@@ -1,0 +1,4 @@
+
+boogle.b1gi.me {
+    reverse_proxy  server:1323
+}

@@ -1,0 +1,24 @@
+(error_pages) {
+    handle_errors {
+
+        # {err.status_code} is a Caddy placeholder — the actual HTTP status.
+        # {err.status_text} is the human-readable status (e.g., "Not Found").
+        # {err.message} is the detailed error message (if any).
+
+        # Try to serve a static error page matching the status code.
+        # e.g., for 404 it looks for /srv/errors/404.html
+        @static_error file /srv/errors/{err.status_code}.html
+        handle @static_error {
+            root * /srv/errors
+            rewrite * /{err.status_code}.html
+            file_server
+        }
+
+        # Fallback: if no specific page exists, serve a generic one.
+        handle {
+            root * /srv/errors
+            rewrite * /generic.html
+            file_server
+        }
+    }
+}

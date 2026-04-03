@@ -1,0 +1,36 @@
+(rate_limit_standard) {
+    rate_limit {
+        zone dynamic {
+
+            # key is what identifies a "client" for rate limiting purposes.
+            # {remote_host} = client IP address.
+            # Each unique IP gets its own counter.
+            # Alternatives:
+            #   {http.request.header.X-API-Key}  — rate limit by API key
+            #   {http.auth.user.id}               — rate limit by authenticated user
+            key {remote_host}
+            events 100
+            window 1m
+        }
+    }
+}
+
+(rate_limit_strict) {
+    rate_limit {
+        zone strict {
+            key {remote_host}
+            events 10
+            window 1m
+        }
+    }
+}
+
+(rate_limit_api) {
+    rate_limit {
+        zone api {
+            key {http.request.header.X-API-Key}
+            events 1000
+            window 1h
+        }
+    }
+}

@@ -1,0 +1,44 @@
+(cache_standard) {
+    cache {
+        allowed_http_verbs GET HEAD
+        default_cache_control max-age=300
+        ttl 1h
+        stale_while_revalidate 10s
+        stale_if_error 1h
+        key {http.request.uri}
+        store redis {
+            url redis://redis:6379
+            prefix caddy_cache
+            db 1
+        }
+    }
+}
+
+(cache_aggressive) {
+    cache {
+        allowed_http_verbs GET HEAD
+        default_cache_control max-age=86400
+        ttl 24h
+        stale_while_revalidate 1h
+        stale_if_error 24h
+        key {http.request.uri}
+        store redis {
+            url redis://redis:6379
+            prefix caddy_static
+            db 1
+        }
+    }
+}
+
+(cache_disabled) {
+    cache {
+        allowed_http_verbs GET HEAD
+        default_cache_control no-store
+        ttl 0s
+        store redis {
+            url redis://redis:6379
+            prefix caddy_nocache
+            db 1
+        }
+    }
+}

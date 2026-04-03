@@ -1,0 +1,32 @@
+{
+    email {env.ADMIN_EMAIL}
+    admin 0.0.0.0:2019
+    acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 100mb
+            roll_keep 5
+        }
+        format json
+        level INFO
+    }
+    servers {
+        timeouts {
+            read_body    10s
+            read_header  10s
+            write        30s
+            idle         120s
+        }
+    }
+
+}
+
+*.b1gi.me {
+}
+
+# load reusable snippets
+import ./snippets/*.caddy
+
+# load enabled sites
+import ./active/*.caddy

@@ -1,19 +1,17 @@
-*
+install.sh
+docker-compose.yml
+README.md
+docs/
+docs/**
+.gitignore
+.env.example
 
-!install.sh
-!docker-compose.yml
-!README.md
-!docs/
-!docs/**
-!.gitignore
-!.env.example
-
-!*/config/
-!*/config/**
-!*.conf
-!*.yml
-!*.yaml
-!*.json
+*/config/
+*/config/**
+*.conf
+*.yml
+*.yaml
+*.json
 
 .env
 */data/

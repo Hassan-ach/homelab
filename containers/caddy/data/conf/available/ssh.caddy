@@ -1,0 +1,15 @@
+{
+	servers {
+		listener_wrappers {
+			layer4 {
+				@ssh ssh
+					route @ssh {
+						proxy server:2222
+					}
+				route {
+					tls
+				}
+			}
+		}
+	}
+}

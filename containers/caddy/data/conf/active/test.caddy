@@ -1,0 +1,9 @@
+b1gi.me www.b1gi.me {
+    root * /srv/errors
+    rewrite * /generic.html
+    file_server
+}
+
+netbird.b1gi.me {
+	reverse_proxy laptop:8080
+}
